@@ -1,0 +1,33 @@
+@model LMSystem.Models.Publication
+@{
+    string currentType = Model.Type.ToString();
+    ViewData["Title"] = "Remove " + currentType;
+}
+
+<div class="card border-danger" style="max-width: 550px;">
+    <div class="card-header bg-danger text-white">
+        <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Confirm Deletion</h5>
+    </div>
+    <div class="card-body">
+        <p class="text-muted">Are you sure you want to remove this @currentType.ToLower()? This action cannot be undone.</p>
+
+        <dl class="row bg-light p-3 rounded">
+            <dt class="col-sm-4 text-secondary">Title:</dt>
+            <dd class="col-sm-8 fw-semibold">@Model.Title</dd>
+
+            <dt class="col-sm-4 text-secondary">Publisher:</dt>
+            <dd class="col-sm-8">@Model.Publisher</dd>
+
+            <dt class="col-sm-4 text-secondary">Published Date:</dt>
+            <dd class="col-sm-8">@Model.PublishedDate.ToString("yyyy-MM-dd")</dd>
+        </dl>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div class="d-flex gap-2 justify-content-end mt-3">
+                <button type="submit" class="btn btn-danger px-4">Yes, Delete</button>
+                <a asp-action="Index" asp-route-type="@currentType" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>

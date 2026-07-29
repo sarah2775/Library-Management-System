@@ -1,0 +1,31 @@
+@model Book
+@{
+    ViewData["Title"] = "Book Details";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">@Model.Title</div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">Author:</dt>
+                    <dd class="col-sm-9">@Model.Author</dd>
+                    <dt class="col-sm-3">ISBN:</dt>
+                    <dd class="col-sm-9">@Model.ISBN</dd>
+                    <dt class="col-sm-3">Published Date:</dt>
+                    <dd class="col-sm-9">@Model.PublishedDate.ToString("yyyy-MM-dd")</dd>
+                    <dt class="col-sm-3">Availability:</dt>
+                    <dd class="col-sm-9">
+                        @if (Model.IsAvailable) { <span class="stamp stamp-available">Available</span> }
+                        else { <span class="stamp stamp-borrowed">Borrowed</span> }
+                    </dd>
+                </dl>
+            </div>
+            <div class="card-footer">
+                <a asp-action="Edit" asp-route-id="@Model.BookId" class="btn btn-warning"><i class="bi bi-pencil"></i> Edit</a>
+                <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Back to List</a>
+            </div>
+        </div>
+    </div>
+</div>

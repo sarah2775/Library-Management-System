@@ -1,0 +1,204 @@
+@model LMSystem.Models.DashboardModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+@if (TempData["message"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["message"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="row g-3 mt-1">
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-tile p-3 text-white" style="background:linear-gradient(135deg,#34216b,#5b3cc4);">
+            <i class="bi bi-journal-bookmark-fill stat-icon"></i>
+            <div class="stat-label text-uppercase">Total Books</div>
+            <div class="stat-value fw-bold">@Model.TotalBooks</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-tile p-3 text-white" style="background:linear-gradient(135deg,#7c2d8e,#b355c9);">
+            <i class="bi bi-people-fill stat-icon"></i>
+            <div class="stat-label text-uppercase">Total Students</div>
+            <div class="stat-value fw-bold">@Model.TotalStudents</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-tile p-3 text-white" style="background:linear-gradient(135deg,#3d6eff,#5b8bff);">
+            <i class="bi bi-person-badge-fill stat-icon"></i>
+            <div class="stat-label text-uppercase">Total Librarians</div>
+            <div class="stat-value fw-bold">@Model.TotalLibrarians</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-tile p-3 text-white" style="background:linear-gradient(135deg,#c62d80,#ef4fa0);">
+            <i class="bi bi-newspaper stat-icon"></i>
+            <div class="stat-label text-uppercase">Total Publications</div>
+            <div class="stat-value fw-bold">@Model.TotalPublications</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mt-1">
+    <div class="col-md-4">
+        <div class="chart-card">
+            <h5 class="chart-card-title"><i class="bi bi-pie-chart"></i> Books on Shelf</h5>
+            @if (Model.TotalBooks > 0)
+            {
+                <div class="chart-wrap">
+                    <canvas id="booksDonut"></canvas>
+                </div>
+                <div class="chart-legend">
+                    <span><i class="legend-dot" style="background:var(--pink-soft);"></i> Available</span>
+                    <span><i class="legend-dot" style="background:var(--pink-deep);"></i> Borrowed</span>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted small mb-0">No book data yet.</p>
+            }
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="chart-card">
+            <h5 class="chart-card-title"><i class="bi bi-graph-up"></i> Borrowing — Last 7 Days</h5>
+            <div class="chart-wrap">
+                <canvas id="borrowLine"></canvas>
+            </div>
+            <div class="chart-legend">
+                <span><i class="legend-dot" style="background:var(--pink-deep);"></i> Borrowed</span>
+                <span><i class="legend-dot" style="background:var(--pink-soft);"></i> Returned</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="chart-card">
+            <h5 class="chart-card-title"><i class="bi bi-collection"></i> Publications Mix</h5>
+            @if (Model.TotalPublications > 0)
+            {
+                <div class="chart-wrap">
+                    <canvas id="pubsDonut"></canvas>
+                </div>
+                <div class="chart-legend">
+                    <span><i class="legend-dot" style="background:#b355c9;"></i> Newspapers</span>
+                    <span><i class="legend-dot" style="background:#7c2d8e;"></i> Magazines</span>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted small mb-0">No publication data yet.</p>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script>
+        Chart.defaults.font.family = "'Inter', 'Segoe UI', sans-serif";
+
+        @if (Model.TotalBooks > 0)
+        {
+            <text>
+            new Chart(document.getElementById('booksDonut'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Available', 'Borrowed'],
+                    datasets: [{
+                        data: [@Model.AvailableBooks, @Model.BorrowedBooks],
+                        backgroundColor: ['#fbc4e0', '#c62d80'],
+                        borderColor: '#f3e9fb',
+                        borderWidth: 3,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    cutout: '72%',
+                    plugins: { legend: { display: false } },
+                    animation: { animateRotate: true, duration: 700 }
+                }
+            });
+            </text>
+        }
+
+        const trendCtx = document.getElementById('borrowLine');
+        const borrowGradient = trendCtx.getContext('2d').createLinearGradient(0, 0, 0, 108);
+        borrowGradient.addColorStop(0, 'rgba(198, 45, 128, 0.25)');
+        borrowGradient.addColorStop(1, 'rgba(198, 45, 128, 0.0)');
+
+        const returnGradient = trendCtx.getContext('2d').createLinearGradient(0, 0, 0, 108);
+        returnGradient.addColorStop(0, 'rgba(251, 196, 224, 0.35)');
+        returnGradient.addColorStop(1, 'rgba(251, 196, 224, 0.0)');
+
+        new Chart(trendCtx, {
+            type: 'line',
+            data: {
+                labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.BorrowTrendLabels)),
+                datasets: [
+                    {
+                        label: 'Borrowed',
+                        data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.BorrowTrendCounts)),
+                        borderColor: '#c62d80',
+                        backgroundColor: borrowGradient,
+                        fill: true,
+                        tension: 0.45,
+                        pointRadius: 2,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#c62d80',
+                        pointBorderWidth: 1.5,
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Returned',
+                        data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ReturnTrendCounts)),
+                        borderColor: '#f2a0c9',
+                        backgroundColor: returnGradient,
+                        fill: true,
+                        tension: 0.45,
+                        pointRadius: 2,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#f2a0c9',
+                        pointBorderWidth: 1.5,
+                        borderWidth: 2,
+                        borderDash: [4, 3]
+                    }
+                ]
+            },
+            options: {
+                aspectRatio: 1,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { display: false }, ticks: { display: false } },
+                    y: { display: false, beginAtZero: true }
+                }
+            }
+        });
+
+        @if (Model.TotalPublications > 0)
+        {
+            <text>
+            new Chart(document.getElementById('pubsDonut'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Newspapers', 'Magazines'],
+                    datasets: [{
+                        data: [@Model.NewspaperCount, @Model.MagazineCount],
+                        backgroundColor: ['#b355c9', '#7c2d8e'],
+                        borderColor: '#f3e9fb',
+                        borderWidth: 3,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    cutout: '72%',
+                    plugins: { legend: { display: false } },
+                    animation: { animateRotate: true, duration: 700 }
+                }
+            });
+            </text>
+        }
+    </script>
+}

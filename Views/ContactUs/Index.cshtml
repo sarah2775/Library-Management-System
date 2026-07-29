@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<div class="row my-2">
+    <div class="col-lg-7 mb-4">
+        <div class="card" style="max-width: none;">
+            <div class="card-body">
+                <h2>Contact Us</h2>
+                <form asp-controller="ContactUs" asp-action="Index" method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required placeholder="Enter your name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="email" name="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Your Message</label>
+                        <textarea class="form-control" id="message" name="message" rows="4" required placeholder="Type your message here..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="bi bi-send"></i> Submit Ticket
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5 mb-4">
+        <div class="card h-100" style="max-width: none;">
+            <div class="card-body">
+                <h4><i class="bi bi-headset"></i> Support Desk</h4>
+                <p class="text-muted small">
+                    Have issues with broken links, missing inventory, or user accounts? Drop a message
+                    and our support admin panel team will reach out within 24 hours.
+                </p>
+                <hr />
+                <h6 class="mono">Email</h6>
+                <p class="text-muted small mb-3">support@librarymanagement.com</p>
+                <h6 class="mono">Hours</h6>
+                <p class="text-muted small">Mon - Fri: 9:00 AM - 6:00 PM</p>
+            </div>
+        </div>
+    </div>
+</div>

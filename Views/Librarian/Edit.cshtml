@@ -1,0 +1,23 @@
+@model LMSystem.Models.LibrarianModel
+@{
+    ViewData["Title"] = "Edit Library";
+}
+<h2>Edit Library</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="LibrarianId" />
+    <div class="mb-3">
+        <label>Name</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Age</label>
+        <input asp-for="Age" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Phone</label>
+        <input asp-for="Phone" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Update</button>
+    <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-x-lg"></i> Cancel</a>
+</form>

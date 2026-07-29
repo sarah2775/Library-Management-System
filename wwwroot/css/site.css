@@ -1,0 +1,467 @@
+/* ============================================================
+   LibraryManagement — "Reading Room" design system
+   Display: Fraunces (literary serif, used with restraint)
+   Body: Inter · Data/IDs: IBM Plex Mono (card-catalog feel)
+   Signature element: the rotated "stamp" badge, styled after a
+   library due-date stamp — used for status + the brand mark.
+   ============================================================ */
+
+:root {
+    --paper: #e6d9f6;
+    --paper-deep: #d9c8ef;
+    --surface: #f3e9fb;
+    --surface-alt: #ecdff8;
+    --ink-900: #211640;
+    --ink-700: #3a2a72;
+    --muted: #776f8c;
+
+    --violet: #6c4ab6;
+    --violet-deep: #3a2472;
+    --blue: #3d6eff;
+    --pink: #ef4fa0;
+    --pink-soft: #fbc4e0;
+    --pink-deep: #c62d80;
+    --indigo: #4f46e5;
+    --indigo-deep: #34299b;
+
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter', 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+    --radius: 14px;
+    --shadow-soft: 0 10px 30px rgba(58, 36, 114, 0.10);
+    --shadow-lift: 0 16px 36px rgba(58, 36, 114, 0.16);
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+    font-family: var(--font-body);
+    background: linear-gradient(175deg, var(--paper) 0%, var(--paper-deep) 100%);
+    background-attachment: fixed;
+    color: var(--ink-900);
+    margin: 0;
+}
+
+h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--ink-900);
+    letter-spacing: -0.01em;
+}
+
+h2 {
+    padding-bottom: 0.35rem;
+    border-bottom: 3px solid var(--pink-soft);
+    display: inline-block;
+    margin-bottom: 1.25rem;
+}
+
+code, .mono { font-family: var(--font-mono); }
+
+/* ---------- App shell: sidebar + content ---------- */
+
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background: linear-gradient(190deg, var(--violet-deep) 0%, var(--violet) 75%, var(--blue) 140%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1.1rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: #fff;
+    margin-bottom: 2rem;
+}
+
+.brand-stamp {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.85rem;
+    border: 2px solid rgba(255,255,255,0.85);
+    border-radius: 6px;
+    padding: 0.35rem 0.5rem;
+    transform: rotate(-6deg);
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+}
+
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-title { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
+.brand-sub { font-size: 0.7rem; opacity: 0.75; letter-spacing: 0.04em; text-transform: uppercase; }
+
+.side-nav { display: flex; flex-direction: column; gap: 0.25rem; flex-grow: 1; }
+
+.side-link {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    padding: 0.6rem 0.75rem;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 0.94rem;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.side-link i { font-size: 1.05rem; width: 1.2rem; text-align: center; }
+
+.side-link:hover {
+    background-color: rgba(255,255,255,0.14);
+    color: #fff;
+    transform: translateX(2px);
+}
+
+.side-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.18);
+    margin: 0.6rem 0.25rem;
+}
+
+.sidebar-footer {
+    font-size: 0.72rem;
+    opacity: 0.6;
+    padding-top: 1rem;
+}
+
+.app-content { flex-grow: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.topbar {
+    padding: 1.75rem 2.25rem 1rem;
+}
+
+.topbar-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.topbar-title {
+    margin: 0.15rem 0 0;
+    font-size: 1.9rem;
+}
+
+.content-area {
+    padding: 0.5rem 2.25rem 3rem;
+    flex-grow: 1;
+}
+
+/* ---------- Stamp badge (signature element) ---------- */
+
+.stamp {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.28rem 0.6rem;
+    border: 2px solid currentColor;
+    border-radius: 6px;
+    transform: rotate(-3deg);
+    background: transparent;
+}
+
+.stamp-available { color: var(--blue); }
+.stamp-borrowed { color: var(--pink); }
+
+/* ---------- Cards ---------- */
+
+.card {
+    max-width: 640px;
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    background: var(--surface);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card-header {
+    border-radius: var(--radius) var(--radius) 0 0 !important;
+    font-family: var(--font-display);
+    font-weight: 600;
+}
+
+.card-header.bg-primary, .card-header.bg-dark {
+    background: linear-gradient(120deg, var(--violet), var(--blue)) !important;
+    border: none;
+    color: #fff !important;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.btn-primary { background-color: var(--violet); border-color: var(--violet); }
+.btn-primary:hover, .btn-primary:focus { background-color: var(--violet-deep); border-color: var(--violet-deep); }
+
+.btn-success { background-color: var(--blue); border-color: var(--blue); }
+.btn-success:hover, .btn-success:focus { background-color: #2a53d6; border-color: #2a53d6; }
+
+.btn-info { background-color: var(--pink-soft); border-color: var(--pink-soft); color: #7a1856; }
+.btn-info:hover, .btn-info:focus { background-color: var(--pink); border-color: var(--pink); color: #fff; }
+
+.btn-danger { background-color: var(--pink); border-color: var(--pink); }
+.btn-danger:hover, .btn-danger:focus { background-color: #c62d80; border-color: #c62d80; }
+
+.btn-warning { background-color: var(--indigo); border-color: var(--indigo); color: #fff; }
+.btn-warning:hover, .btn-warning:focus { background-color: var(--indigo-deep); border-color: var(--indigo-deep); color: #fff; }
+
+.btn-secondary { background-color: var(--surface); border-color: var(--muted); color: var(--muted); }
+.btn-secondary:hover { background-color: var(--surface-alt); color: var(--ink-900); }
+
+/* ---------- Tables ---------- */
+
+.table-card {
+    background-color: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+.table-card .table-responsive {
+    width: 100%;
+}
+
+table {
+    background-color: var(--surface);
+    width: 100%;
+    margin-bottom: 0;
+    --bs-table-border-color: #e4dbf3;
+    --bs-table-bg: transparent;
+}
+
+table thead {
+    background: linear-gradient(115deg, var(--violet-deep), var(--violet));
+    color: #fff;
+}
+
+table thead th {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.92rem;
+    border: none !important;
+    padding: 0.85rem 1rem;
+}
+
+table td, table th { vertical-align: middle; padding: 0.75rem 1rem; }
+
+table tbody tr { transition: background-color 0.12s ease; }
+table tbody tr:hover { background-color: var(--surface-alt); }
+table tbody tr:last-child td { border-bottom: none; }
+
+/* ---------- Pagination ---------- */
+
+.pagination { gap: 0.35rem; }
+
+.pagination .page-link {
+    border: none;
+    border-radius: 8px !important;
+    color: var(--ink-700);
+    background-color: var(--surface);
+    box-shadow: var(--shadow-soft);
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 0.5rem 0.85rem;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.pagination .page-link:hover {
+    background-color: var(--surface-alt);
+    color: var(--violet-deep);
+    transform: translateY(-1px);
+}
+
+.pagination .page-item.active .page-link {
+    background: linear-gradient(120deg, var(--violet), var(--blue));
+    color: #fff;
+    box-shadow: var(--shadow-lift);
+}
+
+.pagination .page-item.disabled .page-link {
+    background-color: transparent;
+    box-shadow: none;
+    color: #c8c1da;
+}
+
+/* ---------- Dashboard stat tiles ---------- */
+
+.stat-tile {
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    font-family: var(--font-body);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-tile:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+}
+
+.stat-tile .stat-icon {
+    font-size: 1.6rem;
+    opacity: 0.85;
+    margin-bottom: 0.4rem;
+}
+
+.stat-tile .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+}
+
+.stat-tile .stat-value {
+    font-family: var(--font-display);
+    font-size: 2.1rem;
+}
+
+/* ---------- Dashboard charts ---------- */
+
+.chart-card {
+    background-color: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    padding: 1.1rem 1.35rem 1.3rem;
+    height: 100%;
+}
+
+.chart-card-title {
+    font-size: 0.98rem;
+    margin-bottom: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.chart-card-title i { color: var(--violet); }
+
+.chart-wrap {
+    max-width: 108px;
+    margin: 0 auto;
+}
+
+.chart-wrap-wide {
+    max-width: 100%;
+    height: 90px;
+}
+
+.chart-legend {
+    display: flex;
+    justify-content: center;
+    gap: 1.1rem;
+    margin-top: 0.85rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    margin-right: 0.3rem;
+}
+
+.bg-light { background-color: var(--surface-alt) !important; }
+
+/* ---------- Alerts ---------- */
+
+.alert { border-radius: 10px; border: none; }
+.alert-success { border-left: 4px solid var(--blue); background-color: #e4e9fb; color: var(--ink-900); }
+.alert-danger { border-left: 4px solid var(--pink); background-color: #fae0ec; color: var(--ink-900); }
+
+/* ---------- Forms ---------- */
+
+.form-control, .form-select {
+    border-radius: 8px;
+    border-color: #d5c9ea;
+    background-color: var(--surface);
+    color: var(--ink-900);
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--violet);
+    background-color: var(--surface);
+    box-shadow: 0 0 0 0.2rem rgba(108, 74, 182, 0.15);
+}
+label.form-label { font-weight: 600; color: var(--ink-700); font-size: 0.9rem; }
+
+/* ---------- Login page ---------- */
+
+.login-wrap {
+    min-height: calc(100vh - 200px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-icon {
+    font-size: 2.6rem;
+    color: var(--violet);
+    margin-bottom: 0.5rem;
+}
+
+/* ---------- Motion ---------- */
+
+.content-area > * { animation: fade-up 0.35s ease both; }
+
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .content-area > *, .stat-tile, .side-link { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Responsive: collapse sidebar on small screens ---------- */
+
+@media (max-width: 900px) {
+    .app-shell { flex-direction: column; }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 1rem;
+    }
+    .brand { margin-bottom: 0; margin-right: 1.5rem; }
+    .side-nav { flex-direction: row; flex-wrap: wrap; gap: 0.4rem; }
+    .side-link span { display: none; }
+    .side-divider { width: 1px; height: 24px; margin: 0 0.25rem; }
+    .sidebar-footer { display: none; }
+    .topbar { padding: 1.25rem 1.25rem 0.5rem; }
+    .content-area { padding: 0.5rem 1.25rem 2rem; }
+}
