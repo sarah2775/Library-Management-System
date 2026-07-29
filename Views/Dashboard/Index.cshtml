@@ -69,8 +69,8 @@
                 <canvas id="borrowLine"></canvas>
             </div>
             <div class="chart-legend">
-                <span><i class="legend-dot" style="background:var(--pink-deep);"></i> Borrowed</span>
-                <span><i class="legend-dot" style="background:var(--pink-soft);"></i> Returned</span>
+                <span><i class="legend-dot" style="background:var(--blue);"></i> Borrowed</span>
+                <span><i class="legend-dot" style="background:#a9c2ff;"></i> Returned</span>
             </div>
         </div>
     </div>
@@ -126,12 +126,12 @@
 
         const trendCtx = document.getElementById('borrowLine');
         const borrowGradient = trendCtx.getContext('2d').createLinearGradient(0, 0, 0, 108);
-        borrowGradient.addColorStop(0, 'rgba(198, 45, 128, 0.25)');
-        borrowGradient.addColorStop(1, 'rgba(198, 45, 128, 0.0)');
+        borrowGradient.addColorStop(0, 'rgba(61, 110, 255, 0.28)');
+        borrowGradient.addColorStop(1, 'rgba(61, 110, 255, 0.0)');
 
         const returnGradient = trendCtx.getContext('2d').createLinearGradient(0, 0, 0, 108);
-        returnGradient.addColorStop(0, 'rgba(251, 196, 224, 0.35)');
-        returnGradient.addColorStop(1, 'rgba(251, 196, 224, 0.0)');
+        returnGradient.addColorStop(0, 'rgba(169, 194, 255, 0.35)');
+        returnGradient.addColorStop(1, 'rgba(169, 194, 255, 0.0)');
 
         new Chart(trendCtx, {
             type: 'line',
@@ -141,26 +141,26 @@
                     {
                         label: 'Borrowed',
                         data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.BorrowTrendCounts)),
-                        borderColor: '#c62d80',
+                        borderColor: '#3d6eff',
                         backgroundColor: borrowGradient,
                         fill: true,
                         tension: 0.45,
                         pointRadius: 2,
                         pointBackgroundColor: '#fff',
-                        pointBorderColor: '#c62d80',
+                        pointBorderColor: '#3d6eff',
                         pointBorderWidth: 1.5,
                         borderWidth: 2
                     },
                     {
                         label: 'Returned',
                         data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ReturnTrendCounts)),
-                        borderColor: '#f2a0c9',
+                        borderColor: '#a9c2ff',
                         backgroundColor: returnGradient,
                         fill: true,
                         tension: 0.45,
                         pointRadius: 2,
                         pointBackgroundColor: '#fff',
-                        pointBorderColor: '#f2a0c9',
+                        pointBorderColor: '#a9c2ff',
                         pointBorderWidth: 1.5,
                         borderWidth: 2,
                         borderDash: [4, 3]
