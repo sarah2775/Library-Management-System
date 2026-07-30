@@ -85,7 +85,7 @@ The login check is intentionally simple, matching the tutorial:
 3. **Students** / **Librarians** → Add, edit, delete rows directly against the SQL
    tables you created in step 5.
 
-## Notes / things to flag to your instructor if asked
+## Notes 
 
 - Passwords are plain text in both the in-memory list and `logintab` — fine for this
   assignment, not for anything real.
